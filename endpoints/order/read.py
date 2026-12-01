@@ -82,3 +82,19 @@ def produtos_categoria(categoria: Categoria,session: Session = Depends(get_sessi
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail='Categoria não encontrada!')
 
     return buscar
+
+
+
+@router.get('/visualizar/produtos', response_model= List[CategoriaResponse])
+def produto_all(session: Session = Depends(get_session), user : Usuario = Depends(token_access)):
+
+    usuario = select(Usuario).where(Usuario.id == user.id)
+    buscar_user = session.scalars(usuario).first()
+
+    if not buscar_user:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail='Usuário não encontrado!')
+
+    produto = select(Produto).where(Produto.quantidade_disponivel > 0)
+    buscar = session.scalars(produto).all()
+
+    return buscar
