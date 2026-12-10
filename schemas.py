@@ -52,7 +52,7 @@ class PedidoResponse(BaseModel):
     status : str
     preco_total : Decimal
     data_criacao : str
-
+    model_config = ConfigDict(from_attributes=True)
 
 class RemoveItemResponse(BaseModel):
 

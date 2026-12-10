@@ -13,7 +13,7 @@ router = APIRouter()
 @router.patch('/mudar_status/{pedido_id}', response_model= List[PedidoResponse])
 def mudar_status(pedido_id, status_response: StatusSchema, session : Session = Depends(get_session), user : Usuario = Depends(token_access)):
     
-    buscar_pedido = select(Pedido).where(Pedido.id == pedido_id)   
+    buscar_pedido = select(Pedido).where(Pedido.id == pedido_id, Pedido.sta )   
     pedido = session.scalars(buscar_pedido).first()
 
     if not pedido:
@@ -73,7 +73,7 @@ def alterar_quantidade(id_item_pedido, quantidade_adicional:int , session : Sess
     return {'mensagem': f'{quantidade_adicional} {item.produto.nome} adicionado com sucesso!'}
 
 #✅ Cancelar pedido
-@router.patch('/cancelar/{pedido_id}', response_model= List[PedidoResponse])
+@router.patch('/cancelar/{pedido_id}')
 def cancelar(pedido_id, session : Session = Depends(get_session), user : Usuario = Depends(token_access)):
     buscar_pedidos = select(Pedido).where(Pedido.id == pedido_id)
     pedido = session.scalars(buscar_pedidos).first()
@@ -84,13 +84,15 @@ def cancelar(pedido_id, session : Session = Depends(get_session), user : Usuario
     if not user.admin and user.id != pedido.dono_pedido_id:
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail='Você não tem permissão para essa ação!')
 
-    if pedido.status == "CANCELADO":
-        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail='Pedido ja cancelado!')
+    if pedido.status == "CANCELADO" or pedido.status == "CANCELADO":
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail='Pedido ja cancelado ou finalizado!')
 
     for c in pedido.itens:
         c.produto.quantidade_disponivel += c.quantidade
 
     pedido.status = "CANCELADO"
     session.commit()
+    session.refresh(pedido)
+    
+    return {'mensagem':'Pedido cancelado com sucesso!'}
 
-    return pedido
