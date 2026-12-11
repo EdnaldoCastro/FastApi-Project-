@@ -19,5 +19,7 @@ def login(loginschema: LoginSchema, session: Session = Depends(get_session)):
 
     return {
         "access_token": acces_token,
-        "token_type":'Bearer'
+        "token_type":'Bearer',
+        'user_name':user.nome,
+        'user_email':user.email
     }
