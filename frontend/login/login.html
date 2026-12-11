@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Login</title>
     <link rel="stylesheet" href="../shared/css/base.css">
     <link rel="stylesheet" href="login.css">
 </head>
 <body>
-    <div class="container">
+    <main class="container">
         <form id="form-login" class="form-class">
             <h1>Faça o seu Login</h1>
 
@@ -19,13 +19,15 @@
             <div class="input-box">
                 <input id="senha" type="password" class="input" placeholder="Digite a sua senha" required>
             </div>
-                <button type="submit" class="button">Entrar</button>
-            
-            
+
+            <p id="mensagem" class="msg"></p>
+
+            <button type="submit" class="button">Entrar</button>
         </form>
-        <p id="mensagem" class="msg"></p>
-    </div>
+
+        <button id="btn-criar-conta" type="button" class="button-secundario">Criar Conta</button>
+    </main>
        
     <script src="login.js"></script>
 </body>
-</html>      
+</html>

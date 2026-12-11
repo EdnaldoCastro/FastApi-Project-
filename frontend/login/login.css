@@ -1,31 +1,109 @@
-.container{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    min-height: 100vh;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
-.form-class{
-    text-align: center;
-    background-color: rgb(255, 163, 34);
-    padding: 12px 24px;
-    border-radius: 10px;
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #f0f2f5;
+  padding: 20px;
 }
 
-input{
-    border: none;
-    margin: 12px 24px;
-    padding: 10px;
-    border-radius: 10px;
+/* Cartão principal */
+.container {
+  background-color: #ffffff;
+  width: 100%;
+  max-width: 380px;
+  padding: 32px 24px;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
-button{
-    padding: 10px;
-    border: none;
-    border-radius: 10px;
+/* Organização interna do formulário */
+.form-class {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
 }
 
-p{
-    font-size: xx-large;
+/* Título principal */
+.form-class h1 {
+  font-size: 22px;
+  color: #1f2937;
+  text-align: center;
+  margin-bottom: 6px;
+}
+
+/* Caixa que envolve cada input */
+.input-box {
+  width: 100%;
+}
+
+/* Campos de texto */
+.input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 15px;
+  color: #1f2937;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+/* Parágrafo de mensagem de erro/alerta */
+.msg {
+  text-align: center;
+  font-size: 14px;
+  color: #dc2626;
+  min-height: 20px;
+}
+
+/* Botão principal (Entrar) */
+.button {
+  width: 100%;
+  padding: 12px;
+  background-color: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.button:hover {
+  background-color: #1d4ed8;
+}
+
+/* Botão secundário (Criar Conta) */
+.button-secundario {
+  width: 100%;
+  padding: 10px;
+  background-color: transparent;
+  color: #2563eb;
+  border: 1px solid #2563eb;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.button-secundario:hover {
+  background-color: #eff6ff;
 }

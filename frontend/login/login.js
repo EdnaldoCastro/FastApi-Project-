@@ -1,6 +1,13 @@
 const form = document.getElementById('form-login');
 const mensagem = document.getElementById('mensagem');
 
+const criarConta = document.getElementById('btn-criar-conta');
+
+criarConta.addEventListener('click', function(){
+    window.location.replace('/front/criar_conta/criar_conta.html');
+})
+
+
 form.addEventListener('submit', async function(evento) {
     evento.preventDefault();
 
@@ -22,25 +29,28 @@ form.addEventListener('submit', async function(evento) {
         const dados = await response.json();
 
         if (response.status == 401){
-            mensagem.textContent = "Email ou senha inválidos!"
+            mensagem.textContent = "Email ou senha inválidos!";
             return; 
         }  
 
         if (response.status ==  500){
-            mensagem.textContent = "Erro no servidor interno!"
+            mensagem.textContent = "Erro no servidor interno!";
             return; 
         }  
 
         if (!response.ok){
-            mensagem.textContent = 'Não foi possível realizar o login!'
-            return
+            mensagem.textContent = 'Não foi possível realizar o login!';
+            return;
         }
 
         sessionStorage.setItem("access-token", dados.access_token);
-        window.location.replace("/front/pedidos/pedidos.html")
+        sessionStorage.setItem("user_nome", dados.user_name);
+        sessionStorage.setItem("email_user", dados.user_email);
+
+        window.location.replace("/front/home/home.html");
         
 
        } catch{
-        mensagem.textContent = "Erro no servidor!"
+        mensagem.textContent = "Erro no servidor!";
     }
 })
