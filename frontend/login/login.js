@@ -26,7 +26,6 @@ form.addEventListener('submit', async function(evento) {
             body: JSON.stringify(dadosLogin)
         });
 
-        const dados = await response.json();
 
         if (response.status == 401){
             mensagem.textContent = "Email ou senha inválidos!";
@@ -42,6 +41,8 @@ form.addEventListener('submit', async function(evento) {
             mensagem.textContent = 'Não foi possível realizar o login!';
             return;
         }
+        
+        const dados = await response.json();
 
         sessionStorage.setItem("access-token", dados.access_token);
         sessionStorage.setItem("user_nome", dados.user_name);

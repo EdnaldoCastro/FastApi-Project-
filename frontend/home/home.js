@@ -1,22 +1,20 @@
-const userName = sessionStorage.getItem("user_nome");
-const userEmail = sessionStorage.getItem("user_email");
+const token = sessionStorage.getItem('access-token');
+const nome = sessionStorage.getItem('user_nome');
+const email = sessionStorage.getItem('email_user');
 
-const buttonOut = document.getElementById('btn-out');
+const btnOut = document.getElementById('button-out');
 
-if (!userName){
-    setTimeout(() => {window.location.replace('/front/login/login.html'); }, 2000);
+if (!token){
+    window.location.replace('/front/login/login.html');   
+} else{
+    document.getElementById('name-user').textContent = nome
+    document.getElementById('email-user').textContent = email
 }
- else{
-    document.getElementById('name').textContent = userName;
-    document.getElementById('email').textContent = userEmail;
-}
 
-
-buttonOut.addEventListener('click', () => {
-    localStorage.removeItem("access-token");
-    localStorage.removeItem("user_nome");
-    localStorage.removeItem("email_user");
-
+btnOut.addEventListener('click', () => {
+    sessionStorage.removeItem('access-token');
+    sessionStorage.removeItem('user_nome');
+    sessionStorage.removeItem('email_user');
 
     window.location.replace('/front/login/login.html')
 })
