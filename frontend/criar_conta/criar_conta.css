@@ -48,48 +48,6 @@ body {
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 
-#form-conta input:focus {
-  border-color: #2563eb;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
-}
-
-/* Botão principal (Criar Conta) */
-#form-conta button[type="submit"] {
-  width: 100%;
-  padding: 12px;
-  margin-top: 4px;
-  background-color: #2563eb;
-  color: #ffffff;
-  border: none;
-  border-radius: 8px;
-  font-size: 16px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.2s;
-}
-
-#form-conta button[type="submit"]:hover {
-  background-color: #1d4ed8;
-}
-
-/* Botão secundário (Fazer Login) */
-#click {
-  width: 100%;
-  padding: 10px;
-  background-color: transparent;
-  color: #2563eb;
-  border: 1px solid #2563eb;
-  border-radius: 8px;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.2s, color 0.2s;
-}
-
-#click:hover {
-  background-color: #eff6ff;
-}
-
 /* Parágrafo de feedback/mensagem */
 #mensagem {
   text-align: center;
