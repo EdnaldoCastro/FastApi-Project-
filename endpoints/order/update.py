@@ -13,7 +13,7 @@ router = APIRouter()
 @router.patch('/mudar_status/{pedido_id}', response_model= List[PedidoResponse])
 def mudar_status(pedido_id, status_response: StatusSchema, session : Session = Depends(get_session), user : Usuario = Depends(token_access)):
     
-    buscar_pedido = select(Pedido).where(Pedido.id == pedido_id, Pedido.sta )   
+    buscar_pedido = select(Pedido).where(Pedido.id == pedido_id)   
     pedido = session.scalars(buscar_pedido).first()
 
     if not pedido:
@@ -25,7 +25,7 @@ def mudar_status(pedido_id, status_response: StatusSchema, session : Session = D
     if pedido.status == 'CANCELADO':
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail='Você não pode alterar pedidos ja cancelado!')
 
-    if pedido.status == 'FINALIZADO' and status_response.status == 'PENDENTE':
+    if pedido.status == 'FINALIZADO':
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail='Você não pode mudar um pedido ja finalizado!')
 
     if status_response.status == "PENDENTE" and pedido.status == "PENDENTE":
