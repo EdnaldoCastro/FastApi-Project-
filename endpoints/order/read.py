@@ -72,9 +72,12 @@ def visualizar_itens(session: Session = Depends(get_session), user : Usuario = D
 @router.get('/produtos/categoria', response_model = List[CategoriaResponse])
 def produtos_categoria(categoria: Categoria,session: Session = Depends(get_session), user : Usuario = Depends(token_access)):
 
-    if not user.admin:
-        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail='Você não tem permissão para essa ação!')
+    usuario = select(Usuario).where(Usuario.id == user.id)
+    buscar_user = session.scalars(usuario).first()
 
+    if not buscar_user:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail='Usuário não encontrado!')
+        
     categ = select(Produto).where(Produto.categoria == categoria)
     buscar = session.scalars(categ).all()
 
