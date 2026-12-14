@@ -60,7 +60,7 @@ body {
 }
 
 .input:focus {
-  border-color: #2563eb;
+  border-color: var(--cor-btn);
   box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
 }
 
@@ -72,38 +72,3 @@ body {
   min-height: 20px;
 }
 
-/* Botão principal (Entrar) */
-.button {
-  width: 100%;
-  padding: 12px;
-  background-color: #2563eb;
-  color: #ffffff;
-  border: none;
-  border-radius: 8px;
-  font-size: 16px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.2s;
-}
-
-.button:hover {
-  background-color: #1d4ed8;
-}
-
-/* Botão secundário (Criar Conta) */
-.button-secundario {
-  width: 100%;
-  padding: 10px;
-  background-color: transparent;
-  color: #2563eb;
-  border: 1px solid #2563eb;
-  border-radius: 8px;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.2s, color 0.2s;
-}
-
-.button-secundario:hover {
-  background-color: #eff6ff;
-}

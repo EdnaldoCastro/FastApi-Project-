@@ -1,6 +1,7 @@
 :root{
     --cor-fundo: #f5f6f8;
     --cor-texto: #1a1a1a;
+    --cor-btn: #ff6a00;
 }
 
 body{
@@ -8,4 +9,67 @@ body{
     font-family:Arial, Helvetica, sans-serif;
     background-color: var(--cor-fundo);
     color: var(--cor-texto) ;
+}
+
+.button {
+  width: 100%;
+  padding: 12px;
+  background-color: var(--cor-btn);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.button:hover {
+  background-color: var(--cor-btn);
+}
+
+/* Botão secundário (Criar Conta) */
+#form-conta button[type="submit"],
+.button-secundario {
+  width: 100%;
+  padding: 10px;
+  background-color: transparent;
+  color: var(--cor-btn);
+  border: 1px solid var(--cor-btn);
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+
+
+#form-conta button[type="submit"] {
+  width: 100%;
+  padding: 12px;
+  margin-top: 4px;
+  background-color: var(--cor-btn);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+#form-conta button[type="submit"]:hover {
+  background-color: var(--cor-btn);
+}
+
+#click {
+  width: 100%;
+  padding: 10px;
+  background-color: transparent;
+  color: var(--cor-btn);
+  border: 1px solid var(--cor-btn);
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
 }
