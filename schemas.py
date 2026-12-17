@@ -25,9 +25,18 @@ class StatusSchema(BaseModel):
 
 class ItemPedidoSchema(BaseModel):
     
-    produto_id : int
+    produto_id : int =  Field(gt=0)
     quantidade : int =  Field(gt=0)
     observacao : str | None = None
+
+class ResponseItemPedido(BaseModel):
+
+    produto_nome : str
+    quantidade : int 
+    total : Decimal 
+    observacao : str | None = None
+
+    model_config = ConfigDict(from_attributes=True)
 
 class Categoria(str, Enum):
 
@@ -38,13 +47,7 @@ class Categoria(str, Enum):
     HAMBURGERS = 'hamburgers'
     SALGADOS = 'salgados'
 
-class ItemPedidoRepsosta(BaseModel):
 
-    nome_usuario : str
-    produto_nome : str
-    quantidade : int
-    preco_unitario : Decimal
-   
 class PedidoResponse(BaseModel):
 
     nome_usuario : str
@@ -82,4 +85,9 @@ class CategoriaResponse(BaseModel):
     preco_unitario : Decimal
     categoria : str
 
-   
+
+class AlterarQuantidadeSchema(BaseModel):
+
+    id_item_pedido : int
+    quantidade_adicional:int
+
