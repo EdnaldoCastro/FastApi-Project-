@@ -88,6 +88,6 @@ class CategoriaResponse(BaseModel):
 
 class AlterarQuantidadeSchema(BaseModel):
 
-    id_item_pedido : int
-    quantidade_adicional:int
+    id_item_pedido: int
+    quantidade_desejada : int = Field(gt=0)
 
