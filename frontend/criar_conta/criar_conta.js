@@ -11,8 +11,6 @@ loginButton.addEventListener('click', function(){
 
 })
 
-
-
 formulario.addEventListener('submit', async function(event) {
     event.preventDefault();
 

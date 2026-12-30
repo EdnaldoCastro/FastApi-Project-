@@ -1,17 +1,15 @@
 from pydantic import BaseModel, EmailStr, Field, ConfigDict
 from enum import Enum
 from decimal import Decimal
-from datetime import date
 
-class UsuarioSchema(BaseModel):
-    
+class UsuarioSchema(BaseModel):    
     nome : str
     email : EmailStr
     senha: str
 
 class LoginSchema(BaseModel):
 
-    email: EmailStr
+    email: EmailStr 
     senha: str
 
 class EnumStatus(str, Enum):
@@ -55,6 +53,7 @@ class PedidoResponse(BaseModel):
     status : str
     preco_total : Decimal
     data_criacao : str
+    
     model_config = ConfigDict(from_attributes=True)
 
 class RemoveItemResponse(BaseModel):
@@ -81,6 +80,7 @@ class CategoriaResponse(BaseModel):
 
     model_config = ConfigDict(from_attributes=True)
 
+    id : int
     nome : str
     preco_unitario : Decimal
     categoria : str

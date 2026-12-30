@@ -46,7 +46,7 @@ form.addEventListener('submit', async function(evento) {
 
         sessionStorage.setItem("access-token", dados.access_token);
         sessionStorage.setItem("user_nome", dados.user_name);
-        sessionStorage.setItem("email_user", dados.user_email);
+        sessionStorage.setItem("user_email", dados.user_email);
 
         window.location.replace("/front/home/home.html");
         

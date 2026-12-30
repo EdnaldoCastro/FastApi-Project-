@@ -48,7 +48,7 @@ def criar_pedido(user_id :int ,session : Session = Depends(get_session), user : 
         
     
 #✅ Adicionar item ao pedido
-@router.post('/adcicionar_itens/', response_model=ResponseItemPedido)
+@router.post('/adicionar_itens/', response_model=ResponseItemPedido)
 def add_itens(item_schema : ItemPedidoSchema, user : Usuario = Depends(token_access), session : Session = Depends(get_session)):
 
     pedido = select(Pedido).where(Pedido.dono_pedido_id == user.id, Pedido.status == 'PENDENTE')
