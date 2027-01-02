@@ -30,7 +30,7 @@ class ItemPedidoSchema(BaseModel):
 class ResponseItemPedido(BaseModel):
 
     produto_nome : str
-    quantidade : int 
+    quantidade : int   
     total : Decimal 
     observacao : str | None = None
 
@@ -62,15 +62,8 @@ class RemoveItemResponse(BaseModel):
     preco_atual_pedido : Decimal
     produto_removido_nome : str
 
-class PedidosGetResponse(BaseModel):
-
-    model_config = ConfigDict(from_attributes=True)
-    
-    status : str
-    preco_total : Decimal
 
 class VisualizarResponse(BaseModel):
-    dono_pedido : str
     produto : str
     preco_unitario : Decimal
     quantidade : int
